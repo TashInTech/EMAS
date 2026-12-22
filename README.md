@@ -16,6 +16,15 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Seller listings and Cloudflare R2
+
+- Copy `.env.example` to `.env.local` and configure MongoDB and Better Auth as usual.
+- For photo uploads, create an R2 bucket and an R2 API token with object read/write permissions. Set `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME` in `.env.local`.
+- Enable the bucket's public development URL or connect a custom domain, then set its base URL (without a trailing slash) as `R2_PUBLIC_BASE_URL`. Keep credentials server-side; never prefix them with `NEXT_PUBLIC_`.
+- Sellers sign in, submit details and photos at `/seller/new`, and listings stay hidden until an administrator approves them in `/admin`.
+- To grant an account admin access, use the Better Auth admin role for that user. The dashboard and review actions verify that role on the server.
+- Sample catalog asking prices are editable in `lib/marketplace/listings.ts`; verify vehicle year, mileage, condition and market value before treating sample inventory as a live offer.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

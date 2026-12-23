@@ -6,6 +6,13 @@ import { nextCookies } from "better-auth/next-js";
 import { configureMongoDns } from "../mongodb-dns.js";
 import { CartModel } from "@/models/Cart";
 
+declare global {
+  var authMongoCache: {
+    client: MongoClient | null;
+    promise: Promise<MongoClient> | null;
+  } | undefined;
+}
+
 const mongoUri = process.env.MONGO_URI;
 
 if (!mongoUri) {
